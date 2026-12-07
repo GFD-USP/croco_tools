@@ -691,10 +691,17 @@ def add_horizontal_metrics(ds: xr.Dataset) -> xr.Dataset:
             )
 
     # Build a temporary grid without metrics to generate staggered fields.
+    # bare_grid = Grid(
+    #     ds,
+    #     coords=_XGCM_COORDS,
+    #     padding={"X": "extend", "Y": "extend"},
+    #     autoparse_metadata=False,
+    # )
+
     bare_grid = Grid(
         ds,
         coords=_XGCM_COORDS,
-        padding={"X": "extend", "Y": "extend"},
+        boundary={"X": "extend", "Y": "extend"},
         autoparse_metadata=False,
     )
 
@@ -784,11 +791,18 @@ def build_xgcm_grid(ds: xr.Dataset) -> Grid:
         ("X", "Y"): ["area_rho", "area_u", "area_v", "area_psi"],
     }
 
+    # return Grid(
+    #     ds,
+    #     coords=_XGCM_COORDS,
+    #     metrics=metrics,
+    #     padding={"X": "extend", "Y": "extend"},
+    #     autoparse_metadata=False,
+    # )
     return Grid(
         ds,
         coords=_XGCM_COORDS,
         metrics=metrics,
-        padding={"X": "extend", "Y": "extend"},
+        boundary={"X": "extend", "Y": "extend"},
         autoparse_metadata=False,
     )
 

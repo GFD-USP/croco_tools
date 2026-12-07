@@ -242,7 +242,7 @@ class Transect:
         dy = 1.0 / dataset["pn"]
 
         spacing = np.sqrt(dx * dy)
-        spacing_m = float(spacing.median(skipna=True).compute())
+        spacing_m = float(spacing.compute().median(skipna=True))
 
         if not np.isfinite(spacing_m) or spacing_m <= 0:
             raise ValueError(
